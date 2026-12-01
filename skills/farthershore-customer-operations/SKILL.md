@@ -74,8 +74,9 @@ after propagation. Do not promise reversible pauses or successful edge revocatio
 from a database/status write alone.
 
 For commercial exceptions, preview exact subject/terms and read resulting pins.
-Lineage migration (`farthershore consumers migrate`) is not generalized
-commercial rebinding; do not invent batch migration or claim publication migrated every customer. Current catalogs,
+Lineage migration (the `consumers migrate` command, one consumer at a time,
+destructive) is not generalized commercial rebinding; do not invent batch migration or claim
+publication migrated every customer. Current catalogs,
 recurring pins and agreements differ. Promo edits can replace provider coupon
 state: review complete economic spec and target plans, not only changed fields.
 See https://docs.farthershore.com/reference/commercial-releases.

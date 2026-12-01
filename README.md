@@ -55,7 +55,8 @@ There is no universal SDK version implied by the skill version.
 ## Install or update
 
 Agents setting up a builder's machine use `farthershore skills install`, which
-installs the bundle pinned by the installed CLI and verifies its archive hash.
+installs the latest release the installed CLI supports (its `minCli`) and
+verifies its archive hash.
 Maintainers install the complete immutable tagged bundle directly:
 
 ```bash

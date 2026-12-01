@@ -40,3 +40,13 @@ test("heading resolution recognizes explicit IDs without accepting unknown ancho
     "special-case",
   ]);
 });
+test("heading ids drop nested and split HTML tags completely", () => {
+  // One pass of a tag pattern leaves `<b>` behind in `<<b>b>`; ids strip to
+  // the visible text whatever the nesting.
+  assert.deepEqual(headingIds("## Use <<b>b>this</b> page\n"), [
+    "use-this-page",
+  ]);
+  assert.deepEqual(headingIds("## A <span>tagged</span> heading\n"), [
+    "a-tagged-heading",
+  ]);
+});

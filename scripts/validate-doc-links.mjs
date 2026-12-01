@@ -16,12 +16,20 @@ export function docsLinks(text) {
     ),
   ].sort();
 }
+// Removes inline HTML tags until none are left, so a tag split by another tag
+// (`<<b>b>`) cannot survive one pass.
+export function stripTags(text) {
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^<>]*>/g, "");
+  } while (text !== previous);
+  return text;
+}
 export function headingIds(text) {
   return [...text.matchAll(/^#{1,6}\s+(.+)$/gm)]
     .map((m) =>
-      m[1]
-        .replace(/\{#[^}]+\}/g, "")
-        .replace(/<[^>]+>/g, "")
+      stripTags(m[1].replace(/\{#[^}]+\}/g, ""))
         .replace(/[`*_]/g, "")
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s-]/gu, "")
