@@ -1,60 +1,72 @@
 {
   "schemaVersion": 1,
   "source": "farther-shore/fs-turbo",
-  "sourceCommit": "11b37eb974329e2db74f1ec4ec11e092d58cf6d0",
+  "sourceCommit": "15402217a2293fdd47ab651b5d3094bb68dc73a3",
   "boundary": "Candidate authored MDX presence/heading resolution only; no live HTTP/search or deployment certificate.",
   "pages": [
     {
       "link": "agents/automation",
       "slug": "agents/automation",
       "anchor": null,
-      "sha256": "d5daf04075e5bca2c4dbfcd51e3ebd1f6bbc48402bba94aa6d745176ef30c2c3"
+      "sha256": "2f47d65461eb2f75ae73388873bf7b9fff18cc61bd23b55ee96492ff82c63757"
     },
     {
       "link": "agents/overview",
       "slug": "agents/overview",
       "anchor": null,
-      "sha256": "44d88b8f12b6d3fd73f6ddbf1f56fe05a22f56e2d1834ae0155740826be75d98"
+      "sha256": "9e0efc63d4b202526cf3a5a48bba43528649cd514adc1071cb7ad450a8b3cc2c"
     },
     {
       "link": "agents/platform-agent",
       "slug": "agents/platform-agent",
       "anchor": null,
-      "sha256": "cba6750606d75f9769f2477a1026a57228513ab352e71614027225603c195b01"
+      "sha256": "24d094ed71f799cecb60442b2a8885ca4a5be219d87694dc8201449a1f57f537"
     },
     {
       "link": "backend/metering",
       "slug": "backend/metering",
       "anchor": null,
-      "sha256": "9597e8641f56da7f6ccdeb944f1333814d74746b507b183aeb43603af1b5cf15"
+      "sha256": "d5ce53ff4fd37235b4e41ae32084f9334b0f1263ca4b05b755cb5dcb8f4fa85a"
+    },
+    {
+      "link": "backend/non-js-integration",
+      "slug": "backend/non-js-integration",
+      "anchor": null,
+      "sha256": "f777c888848c8b3f614af1e166be0cc3b51a2373141252d652303d6eb3b76c9f"
     },
     {
       "link": "backend/overview",
       "slug": "backend/overview",
       "anchor": null,
-      "sha256": "37324357c1f5a71ad5a421ce424aab51bd73bc991ca2d3aa367b5bbe11c8c28b"
+      "sha256": "a7c2ad67b56ee3d87f365f584377494f632aea60fd6a535b77a5907c521de66e"
+    },
+    {
+      "link": "backend/sdks",
+      "slug": "backend/sdks",
+      "anchor": null,
+      "sha256": "ec0081e56f8a07dc250a7dc5f9185244bc4d1638cf53028531c98692c9f8b829"
     },
     {
       "link": "backend/secret-keys",
       "slug": "backend/secret-keys",
       "anchor": null,
-      "sha256": "a9def0201641aabcaa5c7572a77c89146100c680565aeac4051f6fa80bc4979d"
+      "sha256": "85df6f695056cd6c023d59e3a774d32a4d7eebc13aea397d061b6a13d9a5d077"
     },
     {
       "link": "cookbook/preview-environment",
       "slug": "cookbook/preview-environment",
       "anchor": null,
-      "sha256": "7c7811c9594a83f68839edeb7007afc18fde37d9d132051a61f6b4b137c84c5e"
+      "sha256": "5227b2dcd5a183144e4652c970059c521f75cee51bd6be565f3ae0d41442c0af"
     },
     {
       "link": "cookbook/release-production",
       "slug": "cookbook/release-production",
       "anchor": null,
-      "sha256": "5ead86d5fa455235515245aebc2661ea6b919874984ead4d69d05bf9f8869557"
+      "sha256": "f4fd610a3612384ed0dd3f2561ac02ca23ab16f6ff9b67cecc73be23741b9a54"
     },
     {
-      "link": "define/business-class",
-      "slug": "define/business-class",
+      "link": "define/business",
+      "slug": "define/business",
       "anchor": null,
       "sha256": "dd3c30dc0a491bb5f4d31ef78432c1197927809ef89ceaa4671501e36fec9065"
     },
@@ -62,13 +74,13 @@
       "link": "define/plans",
       "slug": "define/plans",
       "anchor": null,
-      "sha256": "461c08162916d6c8e9ba355d8253f5433b28b283ae6560d55ca2fed68cfef721"
+      "sha256": "8c6fe687c06343893d14cb30d71df41223d980c0c7c627ad4b884b50d5d4aa6e"
     },
     {
       "link": "define/team-rbac",
       "slug": "define/team-rbac",
       "anchor": null,
-      "sha256": "3451bb5166201c3c35db0513e5694f6f7346583fac1d898111ca92041ebfbca2"
+      "sha256": "0f63f87798bf39dfcc9e026081e54a42b48ec1a36a45da60c43374480cd36188"
     },
     {
       "link": "frontend/components",
@@ -80,19 +92,19 @@
       "link": "frontend/custom-components",
       "slug": "frontend/custom-components",
       "anchor": null,
-      "sha256": "7ccab9a5dac6df4f3f593c09663e4bb9c034345ba2adb5b287af245ed1e6291d"
+      "sha256": "019750cc4cb3d6cec8cfaf6be9f4f7d81a84049de4592d26ba52b615077a2d82"
     },
     {
       "link": "frontend/overview",
       "slug": "frontend/overview",
       "anchor": null,
-      "sha256": "98ae9dc70b93f372566d764cec075d4835cf07682aa95e3a1a7883f7dbe839de"
+      "sha256": "34d3755740cc8bbb97ed2fd015ea68616874a5ea78fa7d6fcc32d7a4d177933f"
     },
     {
       "link": "get-started/quickstart",
       "slug": "get-started/quickstart",
       "anchor": null,
-      "sha256": "7a2b158054e6846724342c8715aae10c48b7776116a4c3ae4076f6f311dde5aa"
+      "sha256": "3913d600dfde1dbc78bf63912be7252cd831a95eb4d0e2dda47f770a25058e4d"
     },
     {
       "link": "llms.txt",
@@ -103,49 +115,49 @@
       "link": "monetize/plan-changes",
       "slug": "monetize/plan-changes",
       "anchor": null,
-      "sha256": "5108578dc0d761a3405ea8fea67c1834bd43b0b20731945c09abc8d092ec7f1c"
+      "sha256": "827edcd95cec3aa444f5d5200207902a0cdefd627b2b97a613c905a820ab3da4"
     },
     {
       "link": "operate/apply-timeline",
       "slug": "operate/apply-timeline",
       "anchor": null,
-      "sha256": "d66fd00396407631c87b6b37acb37bc870a7aa291205d95d4e033645d3ae3a18"
+      "sha256": "18a5bfee3cccf43d253d3169b516a1792200fc82b2092991530ca5b8cda052a9"
     },
     {
       "link": "operate/customer-operations",
       "slug": "operate/customer-operations",
       "anchor": null,
-      "sha256": "c33ccbe3234944ed94f35151b292197dff645a0362967a17cb2ef3f0effcf571"
+      "sha256": "3aeb0e67f19a93ac25244bde69a2b93019b78cce0de3c264fdad1cc67f178c4b"
     },
     {
       "link": "operate/maker-tokens",
       "slug": "operate/maker-tokens",
       "anchor": null,
-      "sha256": "65316a7f35c7820bb826a8d3c19d10c72e6df98e8606b09898e66e254365c889"
+      "sha256": "b10c2b88c555bd7d1b6475a24c65bba50d0ad4e7f268b8fa1f05599ea6f620be"
     },
     {
       "link": "operate/notifications",
       "slug": "operate/notifications",
       "anchor": null,
-      "sha256": "7c8cb132c0c541b7123012f21ab5096109f676bbaf7647bee0a7f992197cef76"
+      "sha256": "4b484081c91fa42a5c9e6f99f852d9575c3853e1b6ed051ff15ebdace20b71d6"
     },
     {
       "link": "operate/observability-and-troubleshooting",
       "slug": "operate/observability-and-troubleshooting",
       "anchor": null,
-      "sha256": "510bfb63a092b3f838492fa4bab69e5a1dd5284c7c14419f7c683d8e4be278d4"
+      "sha256": "e930620b1e00693feefff786b32d408dfffb23b1ec08baf62ad5fb8a6b7907a6"
     },
     {
       "link": "reference/business-sdk",
       "slug": "reference/business-sdk",
       "anchor": null,
-      "sha256": "550a8bfd4627cf95e54bc83db584cef8a03c7543fa9a0d1996b44b6e1be631f1"
+      "sha256": "5d88582ebf403d13265cfc3ff0c9051386988694be54db74157e132e95582984"
     },
     {
       "link": "reference/commercial-releases",
       "slug": "reference/commercial-releases",
       "anchor": null,
-      "sha256": "98218fa40bcb3c7ad403ab460112a6733a99b891006562ecae72e59a47521b5e"
+      "sha256": "340917577e2b7bd69a669ad0316dca7a8a3b73880805f674bc1914a3a0c165e4"
     }
   ]
 }

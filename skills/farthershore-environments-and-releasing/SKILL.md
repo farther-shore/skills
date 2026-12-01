@@ -33,7 +33,8 @@ current prerequisites remain unavailable. Never silently switch environments.
    checked/skipped server/docs results; generated local validate aliases can be
    only a build. Validation is a dry-run, not activation or a promise of zero
    diagnostic writes. Invalid authored docs can block apply; absent docs are
-   allowed, and warnings/notes differ from errors.
+   allowed, and warnings/notes differ from errors. Add `--transition` to check
+   what moving production (or `--env`) to the candidate blocks and changes.
 2. Review semantic/economic/subscriber and route-retirement impact, then push the
    coherent candidate. Inspect exact full-SHA check runs **and commit statuses**,
    Business SDK/Docs sticky feedback and impact report. Fix diagnostics and

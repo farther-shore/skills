@@ -29,7 +29,7 @@ and safety metadata → execute the authorized effect → verify its actual outc
 Search excerpts select guides; they do not replace them. The `farthershore` CLI
 is the only agent surface: `farthershore docs search`/`docs read` retrieve
 guides, `farthershore operations list` and leaf `--help` describe operations,
-and `farthershore outdated` reports stale repository packages or CLI. There is
+and `farthershore outdated` reports stale npm packages or CLI. There is
 no platform-hosted agent server (MCP) and no `code` command. Sign-in is
 `farthershore login` (browser, or `--device`/`--headless`); unattended
 automation uses an organization access token through `--token-stdin` or
@@ -43,15 +43,20 @@ payment, credential or authority changes. Do not guess or silently change target
 Repository changes still use edits/builds/Git, even if a similarly named operation
 appears in search. No private API workaround.
 
-Release 5 targets the CLI-only, one-sign-in platform source (CLI 0.48.0, the
-oldest CLI the platform accepts); `scripts/docs-link-evidence.json` names the
+Release 6 targets the CLI-only, one-sign-in platform source and the
+Stripe-style command names from CLI 0.52.0 (`businesses`, `backends`,
+`access_tokens`; old names have no aliases). The platform still accepts CLIs
+from 0.48.0, which use the old names, so check `farthershore --version` and
+leaf help; `scripts/docs-link-evidence.json` names the
 exact docs commit. Source support is not deployed capability or live retrieval
 evidence. Match documentation source/package versions to actual CLI/SDK pins.
 There is no universal SDK version implied by the skill version.
 
 ## Install or update
 
-Install the complete immutable tagged bundle:
+Agents setting up a builder's machine use `farthershore skills install`, which
+installs the bundle pinned by the installed CLI and verifies its archive hash.
+Maintainers install the complete immutable tagged bundle directly:
 
 ```bash
 npx skills add https://github.com/farther-shore/skills/tree/<tag> --skill '*' -g -y

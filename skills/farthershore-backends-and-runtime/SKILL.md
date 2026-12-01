@@ -18,6 +18,7 @@ and recovery sections. Compare version/source evidence with installed pins.
 Describe intended operations, types, permissions, preview and retry metadata;
 plain CLI uses current leaf help. If search is unavailable, use canonical
 https://docs.farthershore.com/backend/overview,
+https://docs.farthershore.com/backend/sdks,
 https://docs.farthershore.com/backend/secret-keys or
 https://docs.farthershore.com/backend/metering and index/corpora at
 https://docs.farthershore.com/llms.txt. A search excerpt, stale/truncated guide or
@@ -29,18 +30,27 @@ before use.
 ## First connection
 
 1. For an upstream, establish deploy access, secure host-secret delivery and
-   application logs. Integrate an existing server or start with
-   `farthershore backends scaffold --node` from the managed repo root. Adapt the
+   application logs. Choose the backend SDK for the service's language from
+   https://docs.farthershore.com/backend/sdks; each language's SDK is a
+   standalone package with its own version, so read the guide matching its
+   installed pin. Integrate an existing server, or scaffold from the managed
+   repo root with a language flag that `farthershore backends scaffold --help`
+   lists (`--node` is the default). A language without a scaffold flag starts
+   from its SDK guide; one the docs list no SDK for follows
+   https://docs.farthershore.com/backend/non-js-integration. Adapt the
    example route, meter, dimensions and entitlement to the actual contract;
    inspect the retrieved template/ref/pins. Overwriting an existing API folder
    is a separate deliberate action, not a routine scaffold flag.
-2. Declare the logical backend and route refs; allocate the direct host/domain
-   before starting a key-dependent process. Read the bound deployments first,
-   then bind the shared URL with an explicit `--for all` (a linked directory or
-   `FARTHERSHORE_ENV` otherwise narrows the bind to one environment). A first
-   production apply may require bindings before acceptance; do not wait for
-   that apply to create its own required targets. Every declared production
-   backend needs a target, with a default when several exist.
+2. Declare the logical backend and route refs in `business/`, push, and wait
+   until that environment's apply timeline reports applied: the backend row
+   exists only once a declaration is accepted, so an earlier bind fails with
+   not found. Allocate the direct host/domain before starting a key-dependent
+   process. Read the bound deployments first, then bind the shared URL with an
+   explicit `--for all` (a linked directory or `FARTHERSHORE_ENV` otherwise
+   narrows the bind to one environment). Bind before the first production
+   publish: it checks targets (`BACKEND_TARGET_REQUIRED`) and never creates
+   them. Every declared production backend needs a target, with a default when
+   several exist.
 3. Use the business's default secret key, shown once at business creation (or
    on the first bind of an older business); it serves every environment. For a
    dedicated environment key, create an absent environment row bound to its own
@@ -49,8 +59,8 @@ before use.
    `FS_SECRET_KEY`, configure other process secrets, then deploy/start the
    SDK-integrated service.
    The CLI shows the key once and it cannot be read back; a redacted or lost
-   result cannot configure a host. Use supported secure CLI capture or human
-   delivery. Do not mint repeatedly after a lost/redacted response.
+   result cannot configure a host. Use secure CLI capture (`--secrets-file`, load the file into the host secret
+   store, then delete it) or human delivery. Do not mint repeatedly after a lost/redacted response.
 4. For tunnels, retrieve the distinct eligibility, provisioning, embedded/sidecar
    and key-operation requirements; do not mechanically reuse direct ordering.
    For repeatable multi-environment hosting, retrieve the infrastructure guide;
@@ -58,19 +68,26 @@ before use.
 
 ## Host, infrastructure as code and previews
 
-Use the host the human chose. With permission, install its CLI and offer its
-official MCP server; the human adds it and signs in, never pasting a provider
-token into chat. Search for that host's deploy guide (for example
-`backend/deploy-railway` or `backend/deploy-render`; with none, use
-`backend/infrastructure-opentofu`) and declare service, database and secret
-NAMES in the host's own infrastructure as code (Railway IaC, `fly.toml`, a
-`render.yaml` Blueprint, OpenTofu) instead of console clicks or one-off CLI
-changes; secret values never enter it. Keep at least one instance running:
+Use the host the human chose. With permission, install its CLI (or confirm SSH
+for a single server); deploys and infrastructure as code run through it. Its
+official MCP server is optional and never replaces the CLI; the human adds it
+and signs in, never pasting a provider token into chat. Read that host's deploy
+guide completely (for example `backend/deploy-railway`, `backend/deploy-vps` or
+`backend/deploy-cloudflare`; with none, use `backend/infrastructure-opentofu`)
+and declare service, database and secret NAMES in the committed infrastructure
+file that guide names (Railway IaC, `fly.toml`, a `render.yaml` Blueprint,
+`wrangler.jsonc`, a Compose file, OpenTofu) instead of console clicks or one-off
+CLI changes; secret values never enter it. For a service not written in Node,
+keep the guide's order and secret handling and take build/run commands from that
+language's template or SDK guide. Keep at least one instance running:
 a sleeping or free tier turns into a cold start on a paying customer's call.
 
 Before a preview writes anything, retrieve `backend/environment-databases`
 and choose: one process selecting a per-environment database,
-or a deployment per preview bound with `--env`. A preview without its own
+or a deployment per preview bound with `--env`. A deployment meant for some
+environments only also narrows its SDK client with the environments option
+its SDK guide names; other environments are then refused with
+`environment_mismatch`. A preview without its own
 binding is served by the shared deployment and its database. The platform never creates, copies or
 deletes databases or branches and never tears previews down: own branch
 creation, per-branch credentials (Neon branches inherit parent roles) and
@@ -89,21 +106,25 @@ per-command environment defaults: list scope and mutation scope can differ.
 
 Preserve SDK raw-byte capture and fail-closed verification **before JSON parsing**
 or application logic, with open health outside protected middleware. Never trust
-unsigned identity headers or a supplied tenant ID. Use verified
-`ctx.principal.org.id`, `requireMember`/`requireService` and permission checks
+unsigned identity headers or a supplied tenant ID. Use the verified
+context's principal organization id and the SDK's require-member,
+require-service and permission checks (named per language in its guide)
 appropriate to the actual subject. Signed traffic alone is not customer identity
 or record authorization. Scope every storage query; unique constraints/atomic
 upsert prevent concurrent first-write races but do not replace tenant predicates.
 
-Use `ctx.report` with the original verified served identity and contract keys.
-Do not report gateway-counted fixed costs again. One served request uses one
-reporting channel and one post-stream callback: batch late meters with compatible
-dimensions/quote; do not mix in-band and later post-stream settlement. Adapter
-response-sink capability, not timing alone, chooses delivery. Deferred work must
-belong to that request; saved context is not an independent cron credential.
-Quotes require a declared backend-quoted contract. Inspect delivery results:
-`ok: false`, queued work or a successful application response is not observed
-usage. Reconcile uncertain delivery before repeating billing-affecting work.
+Report through the verified context's one report call (`ctx.report` in Node;
+each SDK names its own) with the original served identity and contract meter
+keys. Do not report gateway-counted fixed costs again. One served request uses
+one reporting channel and one post-stream callback: batch late meters under one
+dimension tuple; do not mix in-band and later post-stream settlement. Whether
+the framework adapter can still stamp the response, not timing alone, chooses
+delivery. Deferred work must belong to that request; saved context is not an
+independent cron credential. An offering whose cost the backend reports takes
+exact decimal units consumed, with or without a meter, before or after the
+response; there are no backend quotes. Inspect delivery results: `ok: false`,
+a returned report error, queued work or a successful application response is
+not observed usage. Reconcile uncertain delivery before repeating billing-affecting work.
 
 ## Verify, rotate or diagnose
 

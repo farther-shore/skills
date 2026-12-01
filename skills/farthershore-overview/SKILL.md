@@ -21,8 +21,9 @@ Choose the owning surface before looking for a similarly named writer.
 The `farthershore` CLI is the only agent surface: there is no platform-hosted
 agent server (MCP) and no `code` command. Run `farthershore --version` and
 discover installed capabilities rather than assuming the newest CLI is deployed;
-`farthershore outdated` reports whether the repository's packages and the CLI
-are behind, without changing files. Search in task language with
+`farthershore outdated` reports whether the repository's npm packages (Business,
+frontend and Node backend SDKs) and the CLI are behind, without changing files;
+read a Go, Python or Rust backend's SDK pin from its own manifest. Search in task language with
 `farthershore docs search "<task>" --format json`; read the **full guide** with
 `farthershore docs read <path>`, including prerequisites, failure and recovery
 sections. Search excerpts only select pages. Check source/package versions
@@ -69,7 +70,8 @@ stdout, stderr, chat or logs; unset overrides after use. `farthershore logout`
 signs out and removes the saved credential. A one-time secret is shown once in
 the terminal and cannot be read back: capture it directly into secure storage,
 because a lost or redacted response is not a usable credential. Choose secure
-CLI capture or human secret delivery; do not issue repeatedly hoping to reveal
+CLI capture (the global `--secrets-file <path>` option writes a one-time secret
+to a mode-600 file instead of the output) or human secret delivery; do not issue repeatedly hoping to reveal
 a secret.
 
 Inspect `retry.kind`, `retry.reconcile`, `retry.rationale`, `retry.enforcement`
