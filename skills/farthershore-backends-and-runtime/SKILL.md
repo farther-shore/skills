@@ -34,13 +34,13 @@ before use.
    https://docs.farthershore.com/backend/sdks; each language's SDK is a
    standalone package with its own version, so read the guide matching its
    installed pin. Integrate an existing server, or scaffold from the managed
-   repo root with a language flag that `farthershore backends scaffold --help`
-   lists (`--node` is the default). A language without a scaffold flag starts
-   from its SDK guide; one the docs list no SDK for follows
-   https://docs.farthershore.com/backend/non-js-integration. Adapt the
-   example route, meter, dimensions and entitlement to the actual contract;
-   inspect the retrieved template/ref/pins. Overwriting an existing API folder
-   is a separate deliberate action, not a routine scaffold flag.
+   repo root after checking `farthershore backends scaffold --help`. The Node,
+   Go, Python and Rust templates accept `--lang node|go|python|rust` or the
+   corresponding `--node`, `--go`, `--python`, `--rust` flag. `--name` selects
+   the service folder (default `api`). Adapt the example route, meter,
+   dimensions and entitlement to the actual contract; inspect the retrieved
+   template/ref/pins. Inspect an existing service folder before deliberately
+   choosing `--force`, which overwrites it.
 2. Declare the logical backend and route refs in `business/`, push, and wait
    until that environment's apply timeline reports applied: the backend row
    exists only once a declaration is accepted, so an earlier bind fails with
@@ -49,8 +49,8 @@ before use.
    explicit `--for all` (a linked directory or `FARTHERSHORE_ENV` otherwise
    narrows the bind to one environment). Bind before the first production
    publish: it checks targets (`BACKEND_TARGET_REQUIRED`) and never creates
-   them. Every declared production backend needs a target, with a default when
-   several exist.
+   them. Every declared production backend needs a target; with several backends,
+   bind every route explicitly or mark exactly one default.
 3. Use the business's default secret key, shown once at business creation (or
    on the first bind of an older business); it serves every environment. For a
    dedicated environment key, create an absent environment row bound to its own
@@ -65,6 +65,33 @@ before use.
    and key-operation requirements; do not mechanically reuse direct ordering.
    For repeatable multi-environment hosting, retrieve the infrastructure guide;
    review the plan and protect remote locked state because it can contain secrets.
+
+## Multiple services in one managed repository
+
+Keep `business/` and one sibling folder per service. Retrieve the complete
+https://docs.farthershore.com/backend/multiple-services guide, then scaffold
+each service from the repository root with its own folder name, for example:
+
+```bash
+farthershore backends scaffold --lang node --name api
+farthershore backends scaffold --lang python --name search
+```
+
+Declare one `fs.backend()` per service and bind each route to its backend ref.
+With multiple backends, mark exactly one `default: true` or name the backend on
+every route; missing both fails with `DEFAULT_BACKEND_REQUIRED`. Routing uses
+method + path only: one request goes to one backend, with no fan-out. `/_fs`
+is reserved in any case; non-canonical paths (`//`, `.`, `..`) fail the build.
+
+Bind each service's origin explicitly using its slug and intended environment
+scope. Create a separate key with `farthershore backends keys create <business>
+--backend <backend-id>` and store it as `FS_SECRET_KEY` in only that service's host.
+Never share the business's default key across independently deployed services.
+Deploy each folder separately with its language's startup/security sequence.
+For webhook event selection, retrieve https://docs.farthershore.com/define/webhooks;
+use `farthershore webhooks create <business> --backend <slug> --events <a,b>`
+to select the receiving service. Verify each origin, key scope, signed route and
+selected webhook delivery independently; one healthy service proves no other.
 
 ## Host, infrastructure as code and previews
 

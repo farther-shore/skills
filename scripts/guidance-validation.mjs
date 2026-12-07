@@ -223,6 +223,23 @@ export const WORKFLOW_REQUIREMENTS = {
     ],
   ],
   "farthershore-backends-and-runtime": [
+    [
+      /own folder name[\s\S]{0,80}backends scaffold --lang \w+ --name \w+/,
+      "named service scaffold",
+    ],
+    [/DEFAULT_BACKEND_REQUIRED/, "multi-backend default decision"],
+    [
+      /--backend <backend-id>[\s\S]{0,180}only that service's host/i,
+      "per-service secret isolation",
+    ],
+    [
+      /webhooks create <business> --backend <slug> --events/,
+      "per-service webhook selection",
+    ],
+    [
+      /method \+ path only[\s\S]{0,100}no fan-out/i,
+      "single-backend routing boundary",
+    ],
     [/backend-free[\s\S]{0,80}no backend/i, "backend-free exception"],
     [
       /create an[\s\S]{0,120}row[\s\S]{0,100}then mint/i,
