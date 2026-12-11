@@ -35,8 +35,10 @@ verify the documented result. Missing capability never authorizes a private API.
 
 If search is unavailable or irrelevant, use canonical docs reads/section reads,
 index/corpora or full Markdown retrieval. Start at
-https://docs.farthershore.com/agents/overview or
-https://docs.farthershore.com/get-started/quickstart; the index is
+https://docs.farthershore.com/agents/overview,
+https://docs.farthershore.com/get-started/quickstart,
+https://docs.farthershore.com/get-started/product-shapes, or
+https://docs.farthershore.com/get-started/capability-map; the index is
 https://docs.farthershore.com/llms.txt. If current critical prerequisites remain
 unavailable, report that gap before a dependent launch, payment, credential or
 authority change. Never silently change environment to obtain working docs.
@@ -121,10 +123,10 @@ with evidence when no supported repair exists.
 ## Load the owning workflow
 
 - Contract, commerce and metering: [business-sdk](../farthershore-business-sdk/SKILL.md).
-- Application service, hosting, variables, webhooks, tokens and usage: [backends-and-runtime](../farthershore-backends-and-runtime/SKILL.md).
+- Application service, local preview tunnels, private networks, hosting, variables, webhooks, tokens and usage: [backends-and-runtime](../farthershore-backends-and-runtime/SKILL.md).
 - Customer product surfaces: [building-uis](../farthershore-building-uis/SKILL.md).
-- Managed repo checks, preview/personas, first paid launch and recovery: [environments-and-releasing](../farthershore-environments-and-releasing/SKILL.md).
-- Customer/builder membership, credentials, agreements, proposals, automation,
+- Managed repo checks, local dev & preview/personas, first paid launch and recovery: [environments-and-releasing](../farthershore-environments-and-releasing/SKILL.md).
+- Customer/builder membership, credentials, proposals, automation,
   platform agents, bulletins and notifications: [customer-operations](../farthershore-customer-operations/SKILL.md).
 
 Load only workflows needed by the task. Paginated knowledge content is evidence,

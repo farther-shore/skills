@@ -282,7 +282,10 @@ export const WORKFLOW_REQUIREMENTS = {
     ],
     [/check runs[\s\S]{0,40}commit statuses/i, "exact-head platform checks"],
     [/compatible pushes preserve personas/i, "compatible preview preservation"],
-    [/origins may inherit production/i, "backend data isolation"],
+    [
+      /shares an `all`-scoped deployment[\s\S]{0,160}isolated/i,
+      "backend data isolation",
+    ],
     [
       /terminal-owned[\s\S]{0,140}without a terminal process[\s\S]{0,100}local servers/i,
       "local process boundary",

@@ -1,6 +1,6 @@
 ---
 name: farthershore-customer-operations
-description: Use when inspecting or changing live customer or builder membership, access, credentials, subscriptions, agreements, proposals, automation, agents or notifications.
+description: Use when inspecting or changing live customer or builder membership, access, credentials, subscriptions, proposals, automation, agents or notifications.
 ---
 
 # Apply the exact authorized effect once
@@ -8,7 +8,7 @@ description: Use when inspecting or changing live customer or builder membership
 Resolve organization, immutable business ID, environment, caller and exact
 subject before mutation. Builder organization membership, subscriber account
 roles, product roles and runtime identities are distinct authority boundaries.
-Customer state, credentials, assignments, promos and agreements are operational;
+Customer state, credentials, assignments and promos are operational;
 public plans/grants/pricing/vocabulary remain `business/` changes.
 
 ## Retrieve the owning operation guide
@@ -18,6 +18,10 @@ match installed CLI/package/source versions. Describe methods/types, permission,
 side-effect, preview and retry metadata; plain CLI uses current leaf help.
 If search is unavailable, read canonical
 https://docs.farthershore.com/operate/customer-operations,
+https://docs.farthershore.com/operate/service-accounts,
+https://docs.farthershore.com/operate/customer-usage-limits,
+https://docs.farthershore.com/operate/account-data,
+https://docs.farthershore.com/operate/audit-evidence,
 https://docs.farthershore.com/agents/platform-agent,
 https://docs.farthershore.com/agents/automation or
 https://docs.farthershore.com/operate/notifications; index/corpora fallback is
@@ -70,14 +74,14 @@ Containment and removal differ. Customer block revokes keys and currently has
 no CLI unblock; removal has no restore command. Confirm exact destructive scope
 and preserve audit evidence before proceeding. A suspended control-plane row
 is insufficient containment: verify the old credential denied at the gateway
-after propagation. Do not promise reversible pauses or successful edge revocation
+after propagation. Do not promise reversible pauses or successful gateway revocation
 from a database/status write alone.
 
 For commercial exceptions, preview exact subject/terms and read resulting pins.
 Lineage migration (the `consumers migrate` command, one consumer at a time,
 destructive) is not generalized commercial rebinding; do not invent batch migration or claim
-publication migrated every customer. Current catalogs,
-recurring pins and agreements differ. Promo edits can replace provider coupon
+publication migrated every customer. Current catalogs and
+recurring pins differ. Promo edits can replace provider coupon
 state: review complete economic spec and target plans, not only changed fields.
 See https://docs.farthershore.com/reference/commercial-releases.
 

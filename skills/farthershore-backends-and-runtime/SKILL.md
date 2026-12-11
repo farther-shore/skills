@@ -19,6 +19,11 @@ Describe intended operations, types, permissions, preview and retry metadata;
 plain CLI uses current leaf help. If search is unavailable, use canonical
 https://docs.farthershore.com/backend/overview,
 https://docs.farthershore.com/backend/sdks,
+https://docs.farthershore.com/backend/transport-modes,
+https://docs.farthershore.com/backend/local-preview-tunnels,
+https://docs.farthershore.com/backend/testing (simulated local tests),
+https://docs.farthershore.com/backend/user-data (verified tenant isolation),
+https://docs.farthershore.com/backend/environment-databases,
 https://docs.farthershore.com/backend/secret-keys or
 https://docs.farthershore.com/backend/metering and index/corpora at
 https://docs.farthershore.com/llms.txt. A search excerpt, stale/truncated guide or
@@ -29,8 +34,13 @@ before use.
 
 ## First connection
 
-1. For an upstream, establish deploy access, secure host-secret delivery and
-   application logs. Choose the backend SDK for the service's language from
+1. For local development against an existing preview environment, no public host
+   or deploy access is needed: read
+   https://docs.farthershore.com/backend/local-preview-tunnels (works on every
+   plan including Starter via the lock-step preview relay, with isolated loopback
+   DBs and `0600` `.env` files; personas are created independently via `personas bootstrap` once the preview's contract is applied). For a hosted upstream, establish deploy
+   access, secure host-secret delivery and application logs. Choose the backend
+   SDK for the service's language from
    https://docs.farthershore.com/backend/sdks; each language's SDK is a
    standalone package with its own version, so read the guide matching its
    installed pin. Integrate an existing server, or scaffold from the managed
@@ -61,10 +71,22 @@ before use.
    The CLI shows the key once and it cannot be read back; a redacted or lost
    result cannot configure a host. Use secure CLI capture (`--secrets-file`, load the file into the host secret
    store, then delete it) or human delivery. Do not mint repeatedly after a lost/redacted response.
-4. For tunnels, retrieve the distinct eligibility, provisioning, embedded/sidecar
-   and key-operation requirements; do not mechanically reuse direct ordering.
-   For repeatable multi-environment hosting, retrieve the infrastructure guide;
-   review the plan and protect remote locked state because it can contain secrets.
+4. For private tunnels, retrieve the exact guide for the topology:
+   https://docs.farthershore.com/backend/local-preview-tunnels for local laptop
+   or agent-swarm testing against an existing preview environment (works on
+   every plan including Starter via the lock-step preview relay, with isolated
+   loopback DBs and `0600` `.env` files),
+   https://docs.farthershore.com/backend/hosted-pr-tunnels for hosted PR and
+   production private backends on named networks (Pro: 1 org network; Scale: up
+   to 10 org/business networks),
+   https://docs.farthershore.com/backend/connector-operations for persistent
+   Docker/Compose, OS services, declarative rules files, and HA replicas, and
+   https://docs.farthershore.com/backend/tunnel-migration for upgrading legacy
+   multi-environment SDK instances. Pin every Node backend process with exact
+   `FS_BACKEND` and `FS_ENVIRONMENT` identity; never copy
+   `FS_ENVIRONMENT=production` into a preview. For repeatable multi-environment
+   hosting, retrieve the infrastructure guide; review the plan and protect
+   remote locked state because it can contain secrets.
 
 ## Multiple services in one managed repository
 
@@ -110,12 +132,12 @@ language's template or SDK guide. Keep at least one instance running:
 a sleeping or free tier turns into a cold start on a paying customer's call.
 
 Before a preview writes anything, retrieve `backend/environment-databases`
-and choose: one process selecting a per-environment database,
-or a deployment per preview bound with `--env`. A deployment meant for some
-environments only also narrows its SDK client with the environments option
-its SDK guide names; other environments are then refused with
-`environment_mismatch`. A preview without its own
-binding is served by the shared deployment and its database. The platform never creates, copies or
+and choose the isolation topology for your stack. Bind each Node backend
+process to one explicit backend and one concrete environment (`FS_BACKEND` and
+`FS_ENVIRONMENT`, or the singular `backend` and `environment` SDK options);
+other environments are then refused with `environment_mismatch`. A preview
+without its own binding fails closed rather than falling back to production.
+The platform never creates, copies or
 deletes databases or branches and never tears previews down: own branch
 creation, per-branch credentials (Neon branches inherit parent roles) and
 teardown of the environment, host resources and branch.

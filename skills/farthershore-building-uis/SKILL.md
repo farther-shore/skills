@@ -19,8 +19,13 @@ Search the task, read the full matching guide with prerequisites/failure recover
 and compare version evidence with installed declarations. Describe operational
 methods/types/permissions before effects; use current leaf CLI help. If search is
 unavailable, read canonical https://docs.farthershore.com/frontend/overview,
-https://docs.farthershore.com/frontend/components and
-https://docs.farthershore.com/frontend/custom-components; use
+https://docs.farthershore.com/frontend/components,
+https://docs.farthershore.com/frontend/parts-and-flows,
+https://docs.farthershore.com/frontend/custom-components,
+https://docs.farthershore.com/frontend/styling,
+https://docs.farthershore.com/frontend/auth,
+https://docs.farthershore.com/frontend/testing, and
+https://docs.farthershore.com/frontend/variables; use
 https://docs.farthershore.com/llms.txt for index/corpora fallback. Excerpts are
 selection aids; stale or truncated guidance is insufficient. Stop dependent
 payment/authority changes if complete current instructions are unavailable.

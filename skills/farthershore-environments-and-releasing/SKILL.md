@@ -19,6 +19,10 @@ types, permissions, preview/retry metadata through `farthershore operations
 list` and current CLI leaf help; a documented command does not imply the
 installed CLI has it. If search fails, use canonical
 https://docs.farthershore.com/cookbook/preview-environment,
+https://docs.farthershore.com/backend/local-preview-tunnels,
+https://docs.farthershore.com/operate/first-launch,
+https://docs.farthershore.com/monetize/stripe,
+https://docs.farthershore.com/get-started/product-docs,
 https://docs.farthershore.com/cookbook/release-production,
 https://docs.farthershore.com/operate/apply-timeline and
 https://docs.farthershore.com/get-started/quickstart, with index/corpora fallback
@@ -45,8 +49,13 @@ current prerequisites remain unavailable. Never silently switch environments.
    or creating an environment. Existing admitted environment branches rebuild on
    compatible pushes; do not change policy merely to test. Wait for that
    environment's own contract and serving state before personas. Preview plans,
-   grants/pricing and customer state are its own; origins may inherit production
-   by slug. Bind isolated deployments/storage before writes requiring isolation.
+   grants/pricing and customer state are its own; a preview without its own
+   binding shares an `all`-scoped deployment (a `production`-only binding never
+   serves previews). Bind isolated deployments/storage before writes requiring
+   isolation — or for local laptop/agent-swarm testing on any plan (Starter,
+   Pro, Scale) without a public host, read
+   https://docs.farthershore.com/backend/local-preview-tunnels to attach a local
+   backend and loopback database directly to the preview environment.
 4. Compatible pushes preserve personas, subscriptions, API keys and live usage.
    Reuse valid state after checking the new apply; incompatible changes can fail
    while prior state serves. Explicit destructive reset is a separate action.
