@@ -94,6 +94,10 @@ Automation uses a closed trigger/condition/action grammar; retrieve current
 schemas. Start new rules explicitly disabled for review because creation can
 default enabled. Inspect stored scope and effects before enabling.
 
+A rule only fires for events its creator may read; creating or editing any trigger
+currently requires `analytics:read`, `billing:read` and `consumer:read`, and the
+error names missing permissions. If the creator later loses them, the rule stops firing.
+
 Automation-created RBAC ChangeSets are proposer-only: human approval and
 application remain separate. Do not call a preview, approval, queued execution
 or Bulletin acknowledgment applied. Read final proposal/run and customer state.
