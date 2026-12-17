@@ -1,6 +1,6 @@
 ---
 name: farthershore-customer-operations
-description: Use when inspecting or changing live customer or builder membership, access, credentials, subscriptions, proposals, automation, agents or notifications.
+description: Use when inspecting or changing customer or builder membership, access, credentials, subscriptions, proposals, automation or notifications.
 ---
 
 # Apply the exact authorized effect once
@@ -22,7 +22,6 @@ https://docs.farthershore.com/operate/service-accounts,
 https://docs.farthershore.com/operate/customer-usage-limits,
 https://docs.farthershore.com/operate/account-data,
 https://docs.farthershore.com/operate/audit-evidence,
-https://docs.farthershore.com/agents/platform-agent,
 https://docs.farthershore.com/agents/automation or
 https://docs.farthershore.com/operate/notifications; index/corpora fallback is
 https://docs.farthershore.com/llms.txt. Excerpts/stale/truncated instructions do
@@ -87,29 +86,28 @@ See https://docs.farthershore.com/reference/commercial-releases.
 
 ## Govern actors and customer-facing effects
 
-The local coding agent, platform Operator, deterministic automation and customer
-approver do not inherit each other's authority. Operator enablement is not
-customer messaging permission. Public contract changes are a coding handoff.
+Your agent, automation rules and customer approvers have separate permissions.
+Farther Shore no longer runs the Operator. The `agents` and `bulletins` commands
+still expose its settings and history. Make contract changes in the repository.
 Automation uses a closed trigger/condition/action grammar; retrieve current
 schemas. Start new rules explicitly disabled for review because creation can
 default enabled. Inspect stored scope and effects before enabling.
 
-A rule only fires for events its creator may read; creating or editing any trigger
-currently requires `analytics:read`, `billing:read` and `consumer:read`, and the
-error names missing permissions. If the creator later loses them, the rule stops firing.
+Every trigger requires `analytics:read`, `billing:read` and `consumer:read`.
+Filters and conditions also require `automation_rule:read` and may require other
+permissions. The rule stops firing if whoever last set its trigger or conditions
+loses the required access.
 
-Automation-created RBAC ChangeSets are proposer-only: human approval and
-application remain separate. Do not call a preview, approval, queued execution
-or Bulletin acknowledgment applied. Read final proposal/run and customer state.
+Automation rules cannot create ChangeSets. The CLI is proposer-only. Leave
+required human approval and application to the customer. Verify the final
+ChangeSet and customer state.
 An internal notification is not delivered email; audience, consent/opt-outs and
 permitted transactional/product-update classes still govern outward delivery.
 Never use marketing classes or bypass consent. Preserve authorized scope.
 
-Disabling a rule/Operator prevents future work as documented, not already-started
-messages, proposals or economic effects. Inspect in-flight state before claiming
-stopped/undone. Acknowledge/resolve Bulletin work only after its evidence and
-handoff outcome are reviewed. Authorization held by another principal is a
-handoff, not permission to emulate it.
+Disabling a rule stops future matches. Check in-flight work before reporting
+anything as stopped/undone. Hand off actions that require someone else's
+permissions.
 
 ## Prove the result
 
