@@ -169,7 +169,12 @@ one reporting channel and one post-stream callback: batch late meters under one
 dimension tuple; do not mix in-band and later post-stream settlement. Whether
 the framework adapter can still stamp the response, not timing alone, chooses
 delivery. Deferred work must belong to that request; saved context is not an
-independent cron credential. An offering whose cost the backend reports takes
+independent cron credential. Usage with no request behind it (a running sandbox,
+stored data, a scheduled job) is declared with `fs.backgroundUsage` and reported
+with the SDK client's background usage call, which names the customer, a stable
+event id and when it happened. It is always counted; when its answer says stop,
+end that customer's work. Read
+https://docs.farthershore.com/backend/background-usage first. An offering whose cost the backend reports takes
 exact decimal units consumed, with or without a meter, before or after the
 response; there are no backend quotes. Inspect delivery results: `ok: false`,
 a returned report error, queued work or a successful application response is

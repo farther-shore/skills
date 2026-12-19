@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [6.4.0] - 2026-12-18
+
+- The backends and runtime skill covers background usage: declare it with `fs.backgroundUsage`, report it with the SDK client, and end the customer's work when the answer says stop.
+
 ## [6.3.2] - 2026-12-16
 
 - The customer operations skill says the platform Operator is retired, names the permissions automation rules need, and no longer links to the removed Operator page.

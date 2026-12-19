@@ -1,20 +1,26 @@
 {
   "schemaVersion": 1,
   "source": "farther-shore/fs-turbo",
-  "sourceCommit": "fb778712ddb3f6c104d496c87a6983cc6c3026f8",
+  "sourceCommit": "91460c7a86177e62d51581e6614dbbf9a293cf4b",
   "boundary": "Candidate authored MDX presence/heading resolution only; no live HTTP/search or deployment certificate.",
   "pages": [
     {
       "link": "agents/automation",
       "slug": "agents/automation",
       "anchor": null,
-      "sha256": "3c9205c4c984deaa52855348540fea0e9396235e08a32f816e651636e53e3320"
+      "sha256": "0db1637353ec993e9348b880cefa817e8aad4f736b3e9cbc1dbcf8832939da31"
     },
     {
       "link": "agents/overview",
       "slug": "agents/overview",
       "anchor": null,
       "sha256": "9e0efc63d4b202526cf3a5a48bba43528649cd514adc1071cb7ad450a8b3cc2c"
+    },
+    {
+      "link": "backend/background-usage",
+      "slug": "backend/background-usage",
+      "anchor": null,
+      "sha256": "5ca7568a89a5beca79557e14ef040c0c70739e9940e6e36ff6aa7d66f0003c33"
     },
     {
       "link": "backend/connector-operations",
@@ -44,7 +50,7 @@
       "link": "backend/metering",
       "slug": "backend/metering",
       "anchor": null,
-      "sha256": "d5ce53ff4fd37235b4e41ae32084f9334b0f1263ca4b05b755cb5dcb8f4fa85a"
+      "sha256": "4c11685ff7fbc1eb8c6e530de525921e723f530ecd0279a420bef7e1be933733"
     },
     {
       "link": "backend/multiple-services",
@@ -116,7 +122,7 @@
       "link": "define/plans",
       "slug": "define/plans",
       "anchor": null,
-      "sha256": "8a6da33438f354f4f999ce00589dd5239be41f8d833a7cf9307ddfa8442afe15"
+      "sha256": "13ed79f71735cd613a235acdea0c7849a3d07574e2a27a102dc836ad45b43de8"
     },
     {
       "link": "define/team-rbac",
@@ -182,7 +188,7 @@
       "link": "get-started/capability-map",
       "slug": "get-started/capability-map",
       "anchor": null,
-      "sha256": "f31d94960fe883febc29f3d1b8297755fc2c023d1e314e392da4eb304483f099"
+      "sha256": "50d5c8a6603acd20c28fb9a1b6203056e0fae2e58feed11df9743f5e6c496def"
     },
     {
       "link": "get-started/product-docs",
@@ -253,7 +259,7 @@
       "link": "operate/customer-usage-limits",
       "slug": "operate/customer-usage-limits",
       "anchor": null,
-      "sha256": "835a4538ec9ce6ee053923473bee2c235df8899be2baf93288cbfc7dbde6ca87"
+      "sha256": "1f11c541379e49960f8f4a17cfe3c861f949a052d10ffed1eda02c834adbd084"
     },
     {
       "link": "operate/first-launch",
@@ -277,7 +283,7 @@
       "link": "operate/observability-and-troubleshooting",
       "slug": "operate/observability-and-troubleshooting",
       "anchor": null,
-      "sha256": "3f943212be3b032d220b30392d0851c16c5f37e686c5613f84f52532b8612b46"
+      "sha256": "2fa465338a6073e35d5b199b389d1e90c8377dd4867599e07f2d36c5bf0e7038"
     },
     {
       "link": "operate/service-accounts",
