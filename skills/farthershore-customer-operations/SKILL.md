@@ -1,6 +1,6 @@
 ---
 name: farthershore-customer-operations
-description: Use when inspecting or changing customer or builder membership, access, credentials, subscriptions, proposals, automation or notifications.
+description: Use when inspecting or changing customer or builder membership, access, access requests, credentials, subscriptions, automation or notifications.
 ---
 
 # Apply the exact authorized effect once
@@ -47,9 +47,7 @@ repository defects return to [business-sdk](../farthershore-business-sdk/SKILL.m
 Review complete replacement sets, audience, privilege/economic impact and timing
 within the user's authorization. Role assignment can replace the whole set;
 empty can clear it, and stale keys grant nothing. Do not add authority to make a
-request succeed. Preview only when supported; proposal simulation, approval,
-application and downstream convergence are separate states. Apply the intended
-effect once, retain receipt/audit/request IDs, then obtain a fresh narrow read
+request succeed. Preview only when supported. Apply the intended effect once, retain receipt/audit/request IDs, then obtain a fresh narrow read
 and actual downstream proof. A write response is point-in-time state.
 
 For `OUTCOME_UNKNOWN`, follow `retry.reconcile` before repeating. Inspect
@@ -98,9 +96,11 @@ Filters and conditions also require `automation_rule:read` and may require other
 permissions. The rule stops firing if whoever last set its trigger or conditions
 loses the required access.
 
-Automation rules cannot create ChangeSets. The CLI is proposer-only. Leave
-required human approval and application to the customer. Verify the final
-ChangeSet and customer state.
+A member who lacks a permission files an access request; only an organization
+owner or admin approves or denies it, and approval grants that one permission.
+Do not approve requests on the customer's behalf or grant the permission
+another way to skip their decision. Verify the resulting grant and customer
+state.
 An internal notification is not delivered email; audience, consent/opt-outs and
 permitted transactional/product-update classes still govern outward delivery.
 Never use marketing classes or bypass consent. Preserve authorized scope.

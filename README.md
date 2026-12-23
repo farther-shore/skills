@@ -12,7 +12,7 @@ detail. Load only workflows needed for the task; each works when invoked directl
 | [backends-and-runtime](skills/farthershore-backends-and-runtime/SKILL.md)             | Host/binding/token/start order, verified identity and observed usage           |
 | [building-uis](skills/farthershore-building-uis/SKILL.md)                             | Product-led managed/custom composition and customer journey proof              |
 | [environments-and-releasing](skills/farthershore-environments-and-releasing/SKILL.md) | Managed repo checks, preview/personas, first paid launch and recovery          |
-| [customer-operations](skills/farthershore-customer-operations/SKILL.md)               | Live customer/builder state, governed proposals, automation and communications |
+| [customer-operations](skills/farthershore-customer-operations/SKILL.md)               | Live customer/builder state, access requests, automation and communications |
 
 The repository owns contractual structure in `business/`. Supported platform
 operations own live metadata, origins, credentials, customers and activation;
@@ -83,9 +83,7 @@ installers may know a different name set. No minimum version is invented here.
 | [farthershore-governance](skills/farthershore-customer-operations/SKILL.md) | [farthershore-customer-operations](skills/farthershore-customer-operations/SKILL.md) |
 
 There are no active alias/shim skills. `bundle.json` is the declared active and
-retired inventory; discovery must match names exactly. The paragraph accounting
-in `scripts/paragraph-disposition.json` records every original body/reference
-paragraph at source commit aa1a563, including stale and duplicate removal.
+retired inventory; discovery must match names exactly.
 
 ## Verify a contribution
 

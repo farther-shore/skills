@@ -94,10 +94,21 @@ test("rejects the retired hosted MCP, code mode, exchange and token names", () =
     ["Run farthershore code with a script.", "retired CLI code mode"],
     ["CLI code mode exposes types.", "retired CLI code mode"],
     ["Create a MakerToken for CI.", "retired maker-token name"],
+    ["Run farthershore proposals create.", "retired CLI command name"],
+    ["Run farthershore proposal create.", "retired CLI command name"],
     ["Pipe the maker token to stdin.", "retired maker-token name"],
-    ["POST /auth/cli/exchange first.", "retired credential exchange or personal token"],
-    ["Create a personal access token.", "retired credential exchange or personal token"],
-    ["Import from @farthershore/client.", "retired @farthershore/client package"],
+    [
+      "POST /auth/cli/exchange first.",
+      "retired credential exchange or personal token",
+    ],
+    [
+      "Create a personal access token.",
+      "retired credential exchange or personal token",
+    ],
+    [
+      "Import from @farthershore/client.",
+      "retired @farthershore/client package",
+    ],
   ])
     assert.ok(findObsoleteGuidance(text).includes(label), text);
   assert.deepEqual(
@@ -348,9 +359,9 @@ test("known unsafe substitutions fail the corresponding workflow guards", () => 
     ],
     [
       "farthershore-customer-operations",
-      /proposer-only[\s\S]*?human approval/,
-      "automation applies its own changes without approval",
-      "governed actor authority",
+      /only an organization\s+owner or admin\s+approves or denies/,
+      "any member approves or denies",
+      "access request authority",
     ],
   ];
   for (const [name, pattern, bad, missing] of cases) {

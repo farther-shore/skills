@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [6.5.0] - 2026-12-23
+
+- The customer operations and overview skills no longer describe change proposals, which were removed. Access requests remain: a member asks for a permission and an owner or admin approves or denies it.
+
 ## [6.4.0] - 2026-12-18
 
 - The backends and runtime skill covers background usage: declare it with `fs.backgroundUsage`, report it with the SDK client, and end the customer's work when the answer says stop.

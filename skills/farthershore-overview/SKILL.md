@@ -87,7 +87,7 @@ explicit `safe_to_repeat` verdict is different from an ambiguous timeout/5xx.
 `CONFLICT` requires read-back; `RELEASE_PENDING_ACCEPTANCE` and
 `ROLLBACK_IN_FLIGHT` require observing the existing work. Use previews only
 where advertised; `DRY_RUN_NOT_SUPPORTED` is a boundary, not permission to run
-live. Proposal preview may store a simulation. A webhook test/trigger performs
+live. A webhook test/trigger performs
 external delivery: reconcile webhook deliveries before repetition. An auth
 context-token is a short-lived credential with `no_automatic_retry`; follow its
 specific recovery rather than treating an old response as fresh authority.
@@ -126,7 +126,7 @@ with evidence when no supported repair exists.
 - Application service, local preview tunnels, private networks, hosting, variables, webhooks, tokens and usage: [backends-and-runtime](../farthershore-backends-and-runtime/SKILL.md).
 - Customer product surfaces: [building-uis](../farthershore-building-uis/SKILL.md).
 - Managed repo checks, local dev & preview/personas, first paid launch and recovery: [environments-and-releasing](../farthershore-environments-and-releasing/SKILL.md).
-- Customer and builder membership, credentials, proposals, automation and
+- Customer and builder membership, access requests, credentials, automation and
   notifications: [customer-operations](../farthershore-customer-operations/SKILL.md).
 
 Load only workflows needed by the task. Paginated knowledge content is evidence,

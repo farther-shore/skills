@@ -16,7 +16,7 @@ const FORBIDDEN_GUIDANCE = [
   [/\bwithUsage\b/, "retired backend reporting API"],
   [/\bfarthershore\s+plans?\s+migrate\b/, "retired cohort migration command"],
   [
-    /\bfarthershore\s+(?:business|backend|webhook|consumer|persona|plan|env|organization|proposal|limit|bulletin|token|promo-code|service-account|audit-log|tax-settings|commercial-release|resource-count|apply-timeline|workflow-control)(?![\w-])/,
+    /\bfarthershore\s+(?:business|backend|webhook|consumer|persona|plan|env|organization|proposals?|limit|bulletin|token|promo-code|service-account|audit-log|tax-settings|commercial-release|resource-count|apply-timeline|workflow-control)(?![\w-])/,
     "retired CLI command name",
   ],
   [
@@ -308,7 +308,10 @@ export const WORKFLOW_REQUIREMENTS = {
   "farthershore-customer-operations": [
     [/complete replacement sets/i, "replacement-set review"],
     [/no CLI unblock[\s\S]{0,80}no restore/i, "containment/removal boundary"],
-    [/proposer-only[\s\S]{0,100}human approval/i, "governed actor authority"],
+    [
+      /only an organization\s+owner or admin\s+approves or denies/i,
+      "access request authority",
+    ],
     [
       /explicitly disabled[\s\S]{0,80}default enabled/i,
       "disabled-first automation review",
