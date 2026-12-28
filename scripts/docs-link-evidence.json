@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "source": "farther-shore/fs-turbo",
-  "sourceCommit": "91460c7a86177e62d51581e6614dbbf9a293cf4b",
+  "sourceCommit": "2f4c2fc2a1e04415798e1982251ae09b67bccce9",
   "boundary": "Candidate authored MDX presence/heading resolution only; no live HTTP/search or deployment certificate.",
   "pages": [
     {
       "link": "agents/automation",
       "slug": "agents/automation",
       "anchor": null,
-      "sha256": "0db1637353ec993e9348b880cefa817e8aad4f736b3e9cbc1dbcf8832939da31"
+      "sha256": "3293c573207655056d1d09640703fa8424070cef80eadf98871bfb7324a3b51d"
     },
     {
       "link": "agents/overview",
@@ -32,7 +32,13 @@
       "link": "backend/environment-databases",
       "slug": "backend/environment-databases",
       "anchor": null,
-      "sha256": "92238e97dc000abf7da749fec3409fdf0013d2c0ff13b9b2c876081ad2d582b7"
+      "sha256": "ff6683adc8b458764136e340956762cea88e5318eb9e6d2e39b1119b22c4332e"
+    },
+    {
+      "link": "backend/events",
+      "slug": "backend/events",
+      "anchor": null,
+      "sha256": "e5e839d29bf48756d819e34845e0bac3cea52686862217b6c0f38bc3be32968f"
     },
     {
       "link": "backend/hosted-pr-tunnels",
@@ -44,13 +50,13 @@
       "link": "backend/local-preview-tunnels",
       "slug": "backend/local-preview-tunnels",
       "anchor": null,
-      "sha256": "ffae09e1920b644bddb9d0acd33da9511e5f3a3154be61cc4111ff8e0edff7dc"
+      "sha256": "d46757b11516ea1da02a6314bc36c49cc715965993f344e8b02efc31a8ff6268"
     },
     {
       "link": "backend/metering",
       "slug": "backend/metering",
       "anchor": null,
-      "sha256": "4c11685ff7fbc1eb8c6e530de525921e723f530ecd0279a420bef7e1be933733"
+      "sha256": "6165fdfea8d2d54a9fc50ea5c11a5c6ea254065ae72579d6737b35986fc23462"
     },
     {
       "link": "backend/multiple-services",
@@ -68,7 +74,7 @@
       "link": "backend/sdks",
       "slug": "backend/sdks",
       "anchor": null,
-      "sha256": "9d3fd723ae34f5c7c7e15b4f49f95b993d74cf75e982fa21574e103b2ab54d57"
+      "sha256": "8d130a07dc50ac3e4410e362a6f83e8e1e161332098ca6fd8be312a75dd2c19b"
     },
     {
       "link": "backend/secret-keys",
@@ -128,7 +134,7 @@
       "link": "define/team-rbac",
       "slug": "define/team-rbac",
       "anchor": null,
-      "sha256": "4a46a66898ccd824fd2595b8ef1772e1d35f9443f0b949d31bae73dacb7ff4fa"
+      "sha256": "04c57014de62e6897cdc9c6ac097fad4e2201c1702ec572c978cd3fe71de9bde"
     },
     {
       "link": "define/webhooks",
@@ -164,7 +170,7 @@
       "link": "frontend/parts-and-flows",
       "slug": "frontend/parts-and-flows",
       "anchor": null,
-      "sha256": "92163a714574e862e54f44281246f4b6ee51f3044c4258705d33aa072f310568"
+      "sha256": "8083b3f077531a374c245728362957d4ccc657edbe6ebbef38c96933d8a4199d"
     },
     {
       "link": "frontend/styling",
@@ -188,25 +194,25 @@
       "link": "get-started/capability-map",
       "slug": "get-started/capability-map",
       "anchor": null,
-      "sha256": "50d5c8a6603acd20c28fb9a1b6203056e0fae2e58feed11df9743f5e6c496def"
+      "sha256": "008246a49393d40c9e771c22eff409260833051661b942b273fba08425e0d606"
     },
     {
       "link": "get-started/product-docs",
       "slug": "get-started/product-docs",
       "anchor": null,
-      "sha256": "498e6d153fb133d1302dd702da82b47264f79ce1f1da079d363988365b666a06"
+      "sha256": "c2f8cc02747c07da1990502b25cc426f1149d04f7bacd1c59247cfe692f3bd48"
     },
     {
       "link": "get-started/product-shapes",
       "slug": "get-started/product-shapes",
       "anchor": null,
-      "sha256": "adf4f49401edf3cad0eac072d8146fccf020dd1b0573180bc0c5d863ec6f4e5d"
+      "sha256": "6d4532c9f1d625ebe6d4b07e2eb3f5d629035dcf8666b102e8de8511d8116181"
     },
     {
       "link": "get-started/quickstart",
       "slug": "get-started/quickstart",
       "anchor": null,
-      "sha256": "78895501ddd3bbd8790f9db9023e02a45a0efe1ed435a50f87d8abba33dcfc5c"
+      "sha256": "819842e32966351cee2cc153a721c347772b12afd78ec20fbb2ae478cac7b947"
     },
     {
       "link": "llms.txt",
@@ -223,7 +229,7 @@
       "link": "monetize/pricing-examples",
       "slug": "monetize/pricing-examples",
       "anchor": null,
-      "sha256": "429fb692d5896f102bd7090b588777786da1e9e7d654025e928204de027bca3e"
+      "sha256": "61f6f08f836811056d2cae371f6c2913885209f02ad76d078393797d9a6c7c4a"
     },
     {
       "link": "monetize/stripe",
@@ -235,13 +241,13 @@
       "link": "operate/account-data",
       "slug": "operate/account-data",
       "anchor": null,
-      "sha256": "350d4590ef2440769024addc84160d1324ff16090f7ff7a9c9f8b4ad81927f29"
+      "sha256": "0128feee30eee3f56594437561b742387541e37ed039ad3963372af225fcf9cb"
     },
     {
       "link": "operate/apply-timeline",
       "slug": "operate/apply-timeline",
       "anchor": null,
-      "sha256": "56cee152da5b638f1e8b7348e6e44b2e61d1ae555b10851b963e0b1e960e2465"
+      "sha256": "c2d0e0f3ca2f432a9dfdf3cc6e1b9af8d479ee0ce9dc3f65c6e6d401f2cca7eb"
     },
     {
       "link": "operate/audit-evidence",
@@ -253,7 +259,7 @@
       "link": "operate/customer-operations",
       "slug": "operate/customer-operations",
       "anchor": null,
-      "sha256": "78f08592865fccd3cdb2e44c881617cda0045e40822e64a1cac75e3fb7a32c69"
+      "sha256": "d3a4da8546e51f7d5b884a026cf03f1c1ae29e20e5aa55bfddbbccb88b92403f"
     },
     {
       "link": "operate/customer-usage-limits",
@@ -265,7 +271,7 @@
       "link": "operate/first-launch",
       "slug": "operate/first-launch",
       "anchor": null,
-      "sha256": "e57cadf021998bbc2be00a5e15ed172556d3cd014c47510ac690741224d358c6"
+      "sha256": "38cf5c409626265f167356b7dee29fbe3f1800bfecf26bea56289dd4d04ccd52"
     },
     {
       "link": "operate/maker-tokens",
@@ -277,13 +283,13 @@
       "link": "operate/notifications",
       "slug": "operate/notifications",
       "anchor": null,
-      "sha256": "e63075eaeb8ca41f190b89f48c784869ee723f01f6deed34b27487876e6e8a70"
+      "sha256": "566960b0bbd20d60600aefe50262f02ae990e82fe301f3a939746dca59cec466"
     },
     {
       "link": "operate/observability-and-troubleshooting",
       "slug": "operate/observability-and-troubleshooting",
       "anchor": null,
-      "sha256": "2fa465338a6073e35d5b199b389d1e90c8377dd4867599e07f2d36c5bf0e7038"
+      "sha256": "01e5495e36adcc2f5ce8eb0093fb9d66b4ac73327ced7d3d689c5277cf9d2298"
     },
     {
       "link": "operate/service-accounts",

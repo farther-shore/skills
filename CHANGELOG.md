@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [6.6.0] - 2026-12-28
+
+- The backends and runtime skill covers analytics events: track one from the verified context or the SDK client, then follow the events guide to list and count it.
+
 ## [6.5.0] - 2026-12-23
 
 - The customer operations and overview skills no longer describe change proposals, which were removed. Access requests remain: a member asks for a permission and an owner or admin approves or denies it.

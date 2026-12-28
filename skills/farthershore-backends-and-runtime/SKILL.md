@@ -180,6 +180,22 @@ response; there are no backend quotes. Inspect delivery results: `ok: false`,
 a returned report error, queued work or a successful application response is
 not observed usage. Reconcile uncertain delivery before repeating billing-affecting work.
 
+Record what customers do, apart from what they are billed for, as analytics
+events: one call on the verified context with a dotted lowercase name and up to
+eight properties (`ctx.track("report.exported", { format: "pdf", pages: 12 })`
+in Node; each SDK names its own, and the client has the same call for work with
+no request). Events need no declaration in `business/`, are never billed, and
+can never fail a request: read the service's warnings when one is missing. They
+are sent in the background, so on a host that freezes once it has answered,
+flush the client before the handler returns, also when the handler fails, such
+as in a `finally` or a `defer`. Put no personal data in a name or
+property. Only production events are kept: a preview's
+are discarded with no warning, so check tracking in tests with the SDK's
+testing kit. Events can be queried about a minute after they are sent; the
+dashboard does not show them yet. Read
+https://docs.farthershore.com/backend/events first: it covers sending events,
+then listing and counting them with the CLI.
+
 ## Verify, rotate or diagnose
 
 Verify separately: bootstrap/health; real signed protected success; unsigned
