@@ -14,9 +14,12 @@ detail. Load only workflows needed for the task; each works when invoked directl
 | [environments-and-releasing](skills/farthershore-environments-and-releasing/SKILL.md) | Managed repo checks, preview/personas, first paid launch and recovery          |
 | [customer-operations](skills/farthershore-customer-operations/SKILL.md)               | Live customer/builder state, access requests, automation and communications |
 
-The repository owns contractual structure in `business/`. Supported platform
-operations own live metadata, origins, credentials, customers and activation;
-external hosts own application deployment and process secrets. Hosting is a
+Design contractual structure in `business/`. Live edits can change supported
+values without the repository. They stay until the next production release,
+which replaces them. Compare with the live contract before releasing. Check installed
+help for the contract workflow and report missing commands before proceeding.
+Platform operations own live metadata, origins, credentials, customers and activation.
+External hosts own application deployment and process secrets. Hosting is a
 prerequisite only for products with an upstream. Explicitly backend-free hosted
 products are valid. Builder repositories and the platform monorepo have different
 branch/release rules.
@@ -43,14 +46,11 @@ payment, credential or authority changes. Do not guess or silently change target
 Repository changes still use edits/builds/Git, even if a similarly named operation
 appears in search. No private API workaround.
 
-Release 6 targets the CLI-only, one-sign-in platform source and the
-Stripe-style command names from CLI 0.52.0 (`businesses`, `backends`,
-`access_tokens`; old names have no aliases). The platform still accepts CLIs
-from 0.48.0, which use the old names, so check `farthershore --version` and
-leaf help; `scripts/docs-link-evidence.json` names the
-exact docs commit. Source support is not deployed capability or live retrieval
-evidence. Match documentation source/package versions to actual CLI/SDK pins.
-There is no universal SDK version implied by the skill version.
+Check `farthershore --version` and current leaf help before using commands
+such as `businesses`, `backends` or `access_tokens`. Match documentation to
+the installed CLI and SDKs. The skills version does not select an SDK version.
+`scripts/docs-link-evidence.json` records the checkout commit and page hashes
+used for local validation. Verify deployment and live retrieval separately.
 
 ## Install or update
 

@@ -30,6 +30,39 @@ at https://docs.farthershore.com/llms.txt. Do not execute from excerpts, stale o
 truncated guides; stop dependent launch/payment/credential changes if full
 current prerequisites remain unavailable. Never silently switch environments.
 
+## Check live before releasing
+
+Check installed help for the `contract` commands. Run `contract status` on
+the linked business and check `contract get --json` for edited values.
+Follow any unfinished publication with `contract status --operation-id`
+and its reference until serving or a terminal failure.
+
+What is live can differ from the default branch until the next production
+release. That never fails a check. Read
+https://docs.farthershore.com/agents/live-ahead-of-code. Run `contract diff`
+at the reviewed commit. It checks a retained build and ignores local changes.
+Read `data.verdict`. Both `identical` and `different` exit 0. Exit 1 with
+`unverified` needs a verified build.
+
+A pull request's comment shows what it changes. Into the default branch, it
+compares with live and lists the dashboard changes the code would replace.
+Into any other branch, it compares with that branch. While dashboard edits are live, a push to the default branch is checked and never
+publishes on its own, unless it matches live exactly and takes over. Merging
+changes nothing for customers.
+
+**A release replaces every dashboard edit with the value in the code.** Never
+undo one silently. For each, copy the live value into the code to keep it, or
+propose another value on purpose. Before releasing, read the difference from
+live in the release preview, tell the owner what customers would see and which
+dashboard edits it would undo, and get their approval.
+
+`contract discard --preview` reviews going back to the prices in the last
+release. Use it only when the owner asks. After an uncertain result check
+status before any repeat. If commands are unavailable, stop and report the
+gap. If production changed after a release was cut, that release is refused:
+read live again and get approval for a new one. See
+https://docs.farthershore.com/operate/live-contract-edits.
+
 ## Managed repository and preview loop
 
 1. Typecheck with the repository's actual checker, run `farthershore build`, then
@@ -37,7 +70,7 @@ current prerequisites remain unavailable. Never silently switch environments.
    checked/skipped server/docs results; generated local validate aliases can be
    only a build. Validation is a dry-run, not activation or a promise of zero
    diagnostic writes. Invalid authored docs can block apply; absent docs are
-   allowed, and warnings/notes differ from errors. Add `--transition` to check
+   allowed, and warnings/notes differ from errors. Add `--live` to check
    what moving production (or `--env`) to the candidate blocks and changes.
 2. Review semantic/economic/subscriber and route-retirement impact, then push the
    coherent candidate. Inspect exact full-SHA check runs **and commit statuses**,
@@ -121,7 +154,7 @@ zero-price activation or pending refill proves no collected payment/funds.
 
 ## Recover the right layer
 
-After uncertain publish/checkout/rollback, reconcile IDs and current state before
+After uncertain publish/checkout/rollback, check IDs and current state before
 repeat. Pending acceptance/in-flight work means observe existing execution.
 Keep sanitized target, full SHA/tag, apply/build/workflow/request identifiers and
 structured errors. Do not repair via SQL, private APIs or verification bypass.

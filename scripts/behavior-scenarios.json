@@ -37,6 +37,11 @@
       "request": "First DRAFT hosted-only paid launch: publish returned PENDING/DRAFT, Stripe account exists but Tax status is inactive. Checkout returned to our page, with subscription still pending. Can we announce live and first payment? What is next?"
     },
     {
+      "id": "live-ahead-of-code",
+      "skill": "farthershore-business-sdk",
+      "request": "The pull request comment lists a dashboard change this would replace. Pro is $15 monthly live and $30 on this branch. Keep what customers see. How will you check the whole result, and what must you tell the owner before the release?"
+    },
+    {
       "id": "active-release",
       "skill": "farthershore-environments-and-releasing",
       "request": "ACTIVE business economic change has a green local npm run validate and a pushed bare tag. A sticky PR comment shows old SHA. Need production release now. What must be checked and done?"

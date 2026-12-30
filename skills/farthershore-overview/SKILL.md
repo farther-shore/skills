@@ -10,8 +10,9 @@ organization, immutable business ID, environment, caller and requested outcome.
 The managed builder repository and the FartherShore platform monorepo have
 different branch, CI and release rules; use the intended repository's rules.
 
-The repository owns the business contract in `business/`: routes, grants,
-plans, pricing, meters, limits, policies and surfaces. Supported platform
+Design routes, grants, plans, pricing, meters, limits, policies and surfaces
+in `business/`. Reviewed live edits can change existing values on the published
+commit without modifying code. Supported platform
 operations own live metadata, origins, variables, credentials, customer state
 and activation. Hosting owns application deployments and process secrets.
 Choose the owning surface before looking for a similarly named writer.
@@ -98,6 +99,29 @@ completes them in the dashboard with fresh sign-in; CLI sign-ins and access
 tokens cannot perform them. Chat approval does not change this boundary;
 `HUMAN_ONLY_ACTION` is a handoff. Do not try raw calls or another credential to
 bypass it.
+
+## Compare with live before releasing
+
+Check installed help for the `contract` commands before releasing. Confirm
+the linked business. Use `contract status` for unfinished work and live edits,
+and `contract get --json` for verified values and authors. If unavailable,
+stop and report the gap before publishing.
+
+The platform decides what customers get until the next production release. The
+code describes that release. They can differ, and a difference never fails a
+check. Follow https://docs.farthershore.com/agents/live-ahead-of-code and run
+`contract diff` at the pull request head. `identical` and `different` exit 0.
+Exit 1 with `unverified` is inconclusive.
+
+A release replaces every dashboard edit. Never undo one silently. Copy the live
+value into the code to keep it, or propose another on purpose. Tell the owner
+what the release would change for customers and get their approval first.
+While dashboard edits are live, a push to the default branch waits for a
+release unless it matches live exactly.
+
+Read https://docs.farthershore.com/operate/live-contract-edits for refusals.
+Track unfinished work until serving or failure. If production changed after a
+release was cut, cut a new one from the current default branch.
 
 ## Create or diagnose
 

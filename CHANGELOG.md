@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [6.7.0] - 2026-12-29
+
+- Compare the code with what is live before changing or releasing it. A release replaces every dashboard edit, so copy a live value into the code to keep it, or replace it on purpose with the owner's approval.
+- Change prices, trials, limits and included usage with a reviewed `contract set`, which never writes to the repository. The change stays live until the next production release. A difference between live and the code never fails a check.
+
 ## [6.6.0] - 2026-12-28
 
 - The backends and runtime skill covers analytics events: track one from the verified context or the SDK client, then follow the events guide to list and count it.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "farther-shore/fs-turbo",
-  "sourceCommit": "2f4c2fc2a1e04415798e1982251ae09b67bccce9",
+  "sourceCommit": "73067cc60580f9bbbd2b94979a6aba5843b203fa",
   "boundary": "Candidate authored MDX presence/heading resolution only; no live HTTP/search or deployment certificate.",
   "pages": [
     {
@@ -11,10 +11,16 @@
       "sha256": "3293c573207655056d1d09640703fa8424070cef80eadf98871bfb7324a3b51d"
     },
     {
+      "link": "agents/live-ahead-of-code",
+      "slug": "agents/live-ahead-of-code",
+      "anchor": null,
+      "sha256": "1bccc3fd27ec21cfc05cd589e251901a82619dfd699646f82cab7bafbc1c9ec5"
+    },
+    {
       "link": "agents/overview",
       "slug": "agents/overview",
       "anchor": null,
-      "sha256": "9e0efc63d4b202526cf3a5a48bba43528649cd514adc1071cb7ad450a8b3cc2c"
+      "sha256": "64f2bb96ffabedc41a357768f3472a0237ad5b9e6474926e77752802de593858"
     },
     {
       "link": "backend/background-usage",
@@ -116,13 +122,13 @@
       "link": "cookbook/release-production",
       "slug": "cookbook/release-production",
       "anchor": null,
-      "sha256": "39482425910d26e42cb50c3ec90c70d9c2a04533b6da282d5c41845f1311ec10"
+      "sha256": "7472d5e3f7ed5a6887c2aaf178169eae6364666057f1547179c0b9d9c70a66ce"
     },
     {
       "link": "define/business",
       "slug": "define/business",
       "anchor": null,
-      "sha256": "cb1ccfd0d794523c1d6719bc2253db915ed989ca7efc712bbdce036f9bc4a0c4"
+      "sha256": "733e42b93943d6b0681f74a9872a6499e1c2d07f1d523c1f3c26fc406f283272"
     },
     {
       "link": "define/plans",
@@ -134,7 +140,7 @@
       "link": "define/team-rbac",
       "slug": "define/team-rbac",
       "anchor": null,
-      "sha256": "04c57014de62e6897cdc9c6ac097fad4e2201c1702ec572c978cd3fe71de9bde"
+      "sha256": "25ce3dae131dc1d9d71b02e6018786b7a44bcc06d9d0c83f57d12ed15113408d"
     },
     {
       "link": "define/webhooks",
@@ -194,7 +200,7 @@
       "link": "get-started/capability-map",
       "slug": "get-started/capability-map",
       "anchor": null,
-      "sha256": "008246a49393d40c9e771c22eff409260833051661b942b273fba08425e0d606"
+      "sha256": "fd76761ab39dd71f0256eb976cb38117974a5008ae78c089c9944ffe1f9ef699"
     },
     {
       "link": "get-started/product-docs",
@@ -220,22 +226,28 @@
       "generatedIndex": true
     },
     {
+      "link": "monetize/change-live-price",
+      "slug": "monetize/change-live-price",
+      "anchor": null,
+      "sha256": "b7a697e023cfd9a6353a357cafe9a059ea6008e0a2c9c93aeaad09ab3e2ba2d4"
+    },
+    {
       "link": "monetize/plan-changes",
       "slug": "monetize/plan-changes",
       "anchor": null,
-      "sha256": "50b2cfebd9a9f4be1b93739510b88d0c59c78ca60dc00bfc0e2c3957252df996"
+      "sha256": "45cf827b0bba9ebc09fd3c7ac67549bf8fa3621137ff4206b38b7ea1e7dbad11"
     },
     {
       "link": "monetize/pricing-examples",
       "slug": "monetize/pricing-examples",
       "anchor": null,
-      "sha256": "61f6f08f836811056d2cae371f6c2913885209f02ad76d078393797d9a6c7c4a"
+      "sha256": "dad37b7fdda6bab12e0d9d8d7d62ec0a4de531666e87740c2890ee74355c3bba"
     },
     {
       "link": "monetize/stripe",
       "slug": "monetize/stripe",
       "anchor": null,
-      "sha256": "b1a67fa023832c2060753cbf0a5819a53c675bb86521b198f4c0f0e3515ada8f"
+      "sha256": "47d6e7fe70ab5b34b7089e0186a58ad44e4559164b40bdbd0103a10a73a924da"
     },
     {
       "link": "operate/account-data",
@@ -259,7 +271,7 @@
       "link": "operate/customer-operations",
       "slug": "operate/customer-operations",
       "anchor": null,
-      "sha256": "d3a4da8546e51f7d5b884a026cf03f1c1ae29e20e5aa55bfddbbccb88b92403f"
+      "sha256": "81d60049053b92c5d841c231b1d20ae3fb3ad6889d76c99291a5c99291717e6c"
     },
     {
       "link": "operate/customer-usage-limits",
@@ -272,6 +284,12 @@
       "slug": "operate/first-launch",
       "anchor": null,
       "sha256": "38cf5c409626265f167356b7dee29fbe3f1800bfecf26bea56289dd4d04ccd52"
+    },
+    {
+      "link": "operate/live-contract-edits",
+      "slug": "operate/live-contract-edits",
+      "anchor": null,
+      "sha256": "6e633b930085fc8e54815e7a3dfed6af99b1fa3e3c9228ca1cd8edda293f85c3"
     },
     {
       "link": "operate/maker-tokens",
@@ -289,7 +307,7 @@
       "link": "operate/observability-and-troubleshooting",
       "slug": "operate/observability-and-troubleshooting",
       "anchor": null,
-      "sha256": "01e5495e36adcc2f5ce8eb0093fb9d66b4ac73327ced7d3d689c5277cf9d2298"
+      "sha256": "02f4e1cbfa526a7dbe1fb7150619be294df8a86fceb82c0d2cfe30ec97e539a6"
     },
     {
       "link": "operate/service-accounts",
@@ -301,13 +319,19 @@
       "link": "reference/business-sdk",
       "slug": "reference/business-sdk",
       "anchor": null,
-      "sha256": "b95866ee35c86d7bce9d234000f1057fbfe18fe7adb610c1b702f71195882ce5"
+      "sha256": "16fd3545e64527714873d7354f49c291ea4769ed6bd8b52cc694f7bbf4fb00de"
     },
     {
       "link": "reference/commercial-releases",
       "slug": "reference/commercial-releases",
       "anchor": null,
       "sha256": "4f7e26d5c2851f174876c425ec70c9c101368f53ff228ee265b7d3dcd7804d6d"
+    },
+    {
+      "link": "reference/editable-contract-values",
+      "slug": "reference/editable-contract-values",
+      "anchor": null,
+      "sha256": "a42e61eb5b04628c9aa92250b18260c03fc5e9d754e411bed0c9b24797300778"
     }
   ]
 }
