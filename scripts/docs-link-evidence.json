@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "farther-shore/fs-turbo",
-  "sourceCommit": "73067cc60580f9bbbd2b94979a6aba5843b203fa",
+  "sourceCommit": "6a33007df26156fe7c1231bd66ee3548196d2711",
   "boundary": "Candidate authored MDX presence/heading resolution only; no live HTTP/search or deployment certificate.",
   "pages": [
     {
@@ -14,13 +14,13 @@
       "link": "agents/live-ahead-of-code",
       "slug": "agents/live-ahead-of-code",
       "anchor": null,
-      "sha256": "1bccc3fd27ec21cfc05cd589e251901a82619dfd699646f82cab7bafbc1c9ec5"
+      "sha256": "f126d891ade5f8ded9a33d1a519b1b7f9defa9c4fb60bd2e294b9191a1e13ef5"
     },
     {
       "link": "agents/overview",
       "slug": "agents/overview",
       "anchor": null,
-      "sha256": "64f2bb96ffabedc41a357768f3472a0237ad5b9e6474926e77752802de593858"
+      "sha256": "2309813c594b48c0e3acb0d1837324d13824fc0501a66028dcbe2d807ea4f61f"
     },
     {
       "link": "backend/background-usage",
@@ -32,7 +32,7 @@
       "link": "backend/connector-operations",
       "slug": "backend/connector-operations",
       "anchor": null,
-      "sha256": "80b29ca58efab80bfdc0eb69e0f12c7e03a40a4fa7ec3f75ace8b8144d4a901b"
+      "sha256": "60e22b6a453552ed4ce6b007a075c006787d04cb063ca7a1183cdf3e54829595"
     },
     {
       "link": "backend/environment-databases",
@@ -50,13 +50,19 @@
       "link": "backend/hosted-pr-tunnels",
       "slug": "backend/hosted-pr-tunnels",
       "anchor": null,
-      "sha256": "5ab78254b907b5672323c034e25b3b90f8dd13de49bfc761acb0cc69936ee6ad"
+      "sha256": "186903d6776d86d830e0e71bf709af1bf534942fad9e5eaf06bd1ef6fd3aacdb"
+    },
+    {
+      "link": "backend/kubernetes-environments",
+      "slug": "backend/kubernetes-environments",
+      "anchor": null,
+      "sha256": "1ebf205e689e73a6ad478382db50f65f971dbd583c5a5c058c64492f327b4b10"
     },
     {
       "link": "backend/local-preview-tunnels",
       "slug": "backend/local-preview-tunnels",
       "anchor": null,
-      "sha256": "d46757b11516ea1da02a6314bc36c49cc715965993f344e8b02efc31a8ff6268"
+      "sha256": "6cf72697a62ab71f7a0db9f8740ff91baa29d89d9be3aa1cb312da499a4f6713"
     },
     {
       "link": "backend/metering",
@@ -86,7 +92,7 @@
       "link": "backend/secret-keys",
       "slug": "backend/secret-keys",
       "anchor": null,
-      "sha256": "d6c067c557f5ff55e5c81b2bbc149d01b18549c20750bd56be877652762e2975"
+      "sha256": "629c18248d0ce53f0de89fcc76f1a822dd36a37697c954fc84dc0cfc3fe93ce9"
     },
     {
       "link": "backend/testing",
@@ -98,13 +104,13 @@
       "link": "backend/transport-modes",
       "slug": "backend/transport-modes",
       "anchor": null,
-      "sha256": "9aa23b2efbad3fde96b452d98d3ca17697af9ebcdfb8aeed5f173c51a5179062"
+      "sha256": "421c6a77405a49f2f5e052717e3be529a59916d88a3da2fafbe5ae4733ff2c92"
     },
     {
       "link": "backend/tunnel-migration",
       "slug": "backend/tunnel-migration",
       "anchor": null,
-      "sha256": "580ebc997b3f124c76c76ad8838f5cf33397c7e8f0a85c5d83e6455a56c8bea3"
+      "sha256": "869a22b74da2d7d37cc657495b70e03a366153dfe11b5adb7c06b72b7f3ac075"
     },
     {
       "link": "backend/user-data",
@@ -122,7 +128,7 @@
       "link": "cookbook/release-production",
       "slug": "cookbook/release-production",
       "anchor": null,
-      "sha256": "7472d5e3f7ed5a6887c2aaf178169eae6364666057f1547179c0b9d9c70a66ce"
+      "sha256": "a53a03826075a4e72296fe6d979c92a850c7862779fb28e2550b1b0250e3a47e"
     },
     {
       "link": "define/business",
@@ -134,19 +140,19 @@
       "link": "define/plans",
       "slug": "define/plans",
       "anchor": null,
-      "sha256": "13ed79f71735cd613a235acdea0c7849a3d07574e2a27a102dc836ad45b43de8"
+      "sha256": "af5fe3900df5dbaf8e0d8ebd6c0c200ebeddeb1a0e8d7a83cd58ec90ef3c130b"
     },
     {
       "link": "define/team-rbac",
       "slug": "define/team-rbac",
       "anchor": null,
-      "sha256": "25ce3dae131dc1d9d71b02e6018786b7a44bcc06d9d0c83f57d12ed15113408d"
+      "sha256": "cc28b9072d6ca4841aaa81a4f5c645de0a2b2b8a7b40b66b095314b39fcadc77"
     },
     {
       "link": "define/webhooks",
       "slug": "define/webhooks",
       "anchor": null,
-      "sha256": "81ed099ed876d6455206d8c35fad85cce8a0ae5b6eff075bbb0119e1ecd67159"
+      "sha256": "4c3f831e864743b8993fab4184d56c5dade9dbbdfe4cbcd8e5da9fcc2fc25eef"
     },
     {
       "link": "frontend/auth",
@@ -182,7 +188,7 @@
       "link": "frontend/styling",
       "slug": "frontend/styling",
       "anchor": null,
-      "sha256": "0db9da94046064516b00bbdaedde99b6471e147d65d37da1d278f0f05617c291"
+      "sha256": "b9f6a161dd7f4208cb01a2044eb892b33781ecbf65527aa1ed3d469086582dbc"
     },
     {
       "link": "frontend/testing",
@@ -200,7 +206,7 @@
       "link": "get-started/capability-map",
       "slug": "get-started/capability-map",
       "anchor": null,
-      "sha256": "fd76761ab39dd71f0256eb976cb38117974a5008ae78c089c9944ffe1f9ef699"
+      "sha256": "21357828e22f0dbab0817ca2c6c6f56196abe48adc0b3199a3a35f9015a9737b"
     },
     {
       "link": "get-started/product-docs",
@@ -218,7 +224,7 @@
       "link": "get-started/quickstart",
       "slug": "get-started/quickstart",
       "anchor": null,
-      "sha256": "819842e32966351cee2cc153a721c347772b12afd78ec20fbb2ae478cac7b947"
+      "sha256": "1a1d98f22ab526ca43ac8c079ae8ee9d0926978f4662790a77351c078484b4ae"
     },
     {
       "link": "llms.txt",
@@ -229,13 +235,13 @@
       "link": "monetize/change-live-price",
       "slug": "monetize/change-live-price",
       "anchor": null,
-      "sha256": "b7a697e023cfd9a6353a357cafe9a059ea6008e0a2c9c93aeaad09ab3e2ba2d4"
+      "sha256": "e58eba8c1f9ce3d25db06fe9e1ead80331bf6369213eb863badfcaf922cb2e9b"
     },
     {
       "link": "monetize/plan-changes",
       "slug": "monetize/plan-changes",
       "anchor": null,
-      "sha256": "45cf827b0bba9ebc09fd3c7ac67549bf8fa3621137ff4206b38b7ea1e7dbad11"
+      "sha256": "65db2bb97ff0a94147e5584fa31ed71774c0d31244d40f10fbe7a3e27d3981de"
     },
     {
       "link": "monetize/pricing-examples",
@@ -271,7 +277,7 @@
       "link": "operate/customer-operations",
       "slug": "operate/customer-operations",
       "anchor": null,
-      "sha256": "81d60049053b92c5d841c231b1d20ae3fb3ad6889d76c99291a5c99291717e6c"
+      "sha256": "de2badfe317191c2b3a1a168076cefaf39400cf83cd9441cfd1c5475c09c87c2"
     },
     {
       "link": "operate/customer-usage-limits",
@@ -283,13 +289,13 @@
       "link": "operate/first-launch",
       "slug": "operate/first-launch",
       "anchor": null,
-      "sha256": "38cf5c409626265f167356b7dee29fbe3f1800bfecf26bea56289dd4d04ccd52"
+      "sha256": "ada83effd29311f6d93e38c86ceed3e8ae817ce47858af95ba7dc61516f1bf82"
     },
     {
       "link": "operate/live-contract-edits",
       "slug": "operate/live-contract-edits",
       "anchor": null,
-      "sha256": "6e633b930085fc8e54815e7a3dfed6af99b1fa3e3c9228ca1cd8edda293f85c3"
+      "sha256": "e846497130194494fc0f6aefb18e2c61348c8ffe74dcbba6556b6afe8be9ffbc"
     },
     {
       "link": "operate/maker-tokens",
@@ -307,7 +313,7 @@
       "link": "operate/observability-and-troubleshooting",
       "slug": "operate/observability-and-troubleshooting",
       "anchor": null,
-      "sha256": "02f4e1cbfa526a7dbe1fb7150619be294df8a86fceb82c0d2cfe30ec97e539a6"
+      "sha256": "3c73f5296d08d858bfa266d6c479849a05b3734e895a8fbccfc9535edd3b45c1"
     },
     {
       "link": "operate/service-accounts",
@@ -319,7 +325,7 @@
       "link": "reference/business-sdk",
       "slug": "reference/business-sdk",
       "anchor": null,
-      "sha256": "16fd3545e64527714873d7354f49c291ea4769ed6bd8b52cc694f7bbf4fb00de"
+      "sha256": "ae9ae424c7c214885ce77e2f92b303a11d9cad744217a952820ac8d64659d3c7"
     },
     {
       "link": "reference/commercial-releases",
@@ -331,7 +337,7 @@
       "link": "reference/editable-contract-values",
       "slug": "reference/editable-contract-values",
       "anchor": null,
-      "sha256": "a42e61eb5b04628c9aa92250b18260c03fc5e9d754e411bed0c9b24797300778"
+      "sha256": "a4245aa7f8335d677acd4bde5eccdc6f113d1cec709427b12c444af6eb71f295"
     }
   ]
 }

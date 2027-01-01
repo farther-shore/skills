@@ -89,6 +89,9 @@ https://docs.farthershore.com/operate/live-contract-edits.
    Pro, Scale) without a public host, read
    https://docs.farthershore.com/backend/local-preview-tunnels to attach a local
    backend and loopback database directly to the preview environment.
+   When previews run on the customer's own Kubernetes cluster, the operator
+   there deploys each pull request; follow
+   [a customer's Kubernetes cluster](../farthershore-backends-and-runtime/SKILL.md).
 4. Compatible pushes preserve personas, subscriptions, API keys and live usage.
    Reuse valid state after checking the new apply; incompatible changes can fail
    while prior state serves. Explicit destructive reset is a separate action.

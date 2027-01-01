@@ -1,6 +1,6 @@
 ---
 name: farthershore-backends-and-runtime
-description: Use when connecting or operating a backend, hosting, runtime credentials, verified customer data, usage delivery, variables or webhooks.
+description: Use when connecting or operating a backend, hosting (including a Kubernetes cluster), runtime credentials, verified customer data, usage delivery, variables or webhooks.
 ---
 
 # Connect the workload in dependency order
@@ -61,8 +61,12 @@ before use.
    publish: it checks targets (`BACKEND_TARGET_REQUIRED`) and never creates
    them. Every declared production backend needs a target; with several backends,
    bind every route explicitly or mark exactly one default.
-3. Use the business's default secret key, shown once at business creation (or
-   on the first bind of an older business); it serves every environment. For a
+3. A business has no secret key until one is created; creating a business or
+   binding a backend issues none. Create it with `farthershore backends keys
+   create <business> --for all` (dashboard: Generate secret key on the
+   backend). It is shown once and serves every environment for requests, usage
+   and webhooks; a private tunnel backend's key also needs `--operations
+   gateway_verification,metering,health,tunnel`. For a
    dedicated environment key, create an absent environment row bound to its own
    URL (or bind the existing one), then mint the key; a key with no such row is
    refused. Capture the key once into the host secret store as
@@ -77,16 +81,57 @@ before use.
    every plan including Starter via the lock-step preview relay, with isolated
    loopback DBs and `0600` `.env` files),
    https://docs.farthershore.com/backend/hosted-pr-tunnels for hosted PR and
-   production private backends on named networks (Pro: 1 org network; Scale: up
-   to 10 org/business networks),
-   https://docs.farthershore.com/backend/connector-operations for persistent
-   Docker/Compose, OS services, declarative rules files, and HA replicas, and
+   production private backends on the business's private network (one for
+   each business, on every plan),
+   https://docs.farthershore.com/backend/connector-operations for the
+   connector you install once on a private host, container or cluster (it
+   enrolls itself from a single-use enrollment and follows the network's rules;
+   that page gives the command that adds a rule for each backend and preview),
+   https://docs.farthershore.com/backend/kubernetes-environments when the
+   services run on the customer's own Kubernetes cluster (an operator they
+   install once runs production and one preview per pull request, each with
+   its private connection; one setup command in the guide makes the keys and
+   prints the install command),
+   and
    https://docs.farthershore.com/backend/tunnel-migration for upgrading legacy
    multi-environment SDK instances. Pin every Node backend process with exact
    `FS_BACKEND` and `FS_ENVIRONMENT` identity; never copy
    `FS_ENVIRONMENT=production` into a preview. For repeatable multi-environment
    hosting, retrieve the infrastructure guide; review the plan and protect
    remote locked state because it can contain secrets.
+
+## A customer's Kubernetes cluster
+
+Use this when the customer already runs on Kubernetes and wants production and
+a preview per pull request there. Read the complete guide at
+https://docs.farthershore.com/backend/kubernetes-environments before acting,
+and check that the installed CLI has the setup command the guide names; if
+it is missing, stop and report the gap.
+
+1. Confirm what only the customer can give: `kubectl` and `helm` access to
+   the cluster, a GitHub token for the one repository, and images their
+   pipeline pushes per commit. Never ask for the token in chat or print it;
+   have them export `GITHUB_TOKEN` in the shell that runs the install.
+2. Confirm the business has a private backend, and that the repository's
+   default branch has `deploy/stack.yaml` naming the service that is it.
+3. Run the guide's setup command once. It mints two keys and writes them
+   to a private values file; on an uncertain result list the business's keys
+   before repeating, and never mint again to replace a lost file without
+   revoking the first pair. Name `--network` only when production is to be
+   served from the cluster.
+4. Run the printed `helm install`, then delete the values file.
+5. Verify with observed state: a test pull request gets its preview and its
+   comment, a request through the preview's public address returns from the
+   cluster, and one without a customer key is refused. A preview also needs
+   its environment on Farther Shore; the guide says how it gets one.
+   "Installed" is not serving.
+6. Production runs the repository's newest published GitHub release, not the
+   branch: merging deletes the preview and leaves production where it is.
+   Until the first release there is no production environment, and the
+   project says it is waiting; that is not a failure. Publishing a release
+   rolls production out and is the customer's decision: ask before you
+   publish one. Then verify that the production environment is ready at the
+   release's commit. The guide says how to follow the branch instead.
 
 ## Multiple services in one managed repository
 
@@ -108,7 +153,7 @@ is reserved in any case; non-canonical paths (`//`, `.`, `..`) fail the build.
 Bind each service's origin explicitly using its slug and intended environment
 scope. Create a separate key with `farthershore backends keys create <business>
 --backend <backend-id>` and store it as `FS_SECRET_KEY` in only that service's host.
-Never share the business's default key across independently deployed services.
+Never share one key across independently deployed services.
 Deploy each folder separately with its language's startup/security sequence.
 For webhook event selection, retrieve https://docs.farthershore.com/define/webhooks;
 use `farthershore webhooks create <business> --backend <slug> --events <a,b>`

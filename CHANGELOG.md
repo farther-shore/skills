@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [6.9.0] - 2027-01-01
+
+- The backends and runtime skill says each business has one private network, on every plan. It named organization networks and per-plan counts.
+- The backends and runtime skill covers a customer's own Kubernetes cluster: prepare the business with the guide's setup command, install the environments operator once, then verify production and a preview per pull request from observed state.
+- The backends and runtime skill creates the secret key as its own step (`farthershore backends keys create <business> --for all`). Creating a business or binding a backend no longer issues one.
+
 ## [6.8.0] - 2026-12-31
 
 - Release an active business with `businesses release`. A release published by hand on GitHub goes live only when its publisher can publish the business, and one published by automation only when the business allows it.
