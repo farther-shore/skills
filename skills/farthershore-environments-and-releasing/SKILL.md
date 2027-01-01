@@ -131,11 +131,18 @@ First DRAFT `businesses publish` may be previewed where supported, then initiate
 once within approval. It creates a release and may return PENDING while business
 is still DRAFT. Observe asynchronous acceptance/publication rather than declare
 it live. For code-managed ACTIVE businesses, repeat publish (including dry-run)
-is guarded; use a reviewed published non-draft/non-prerelease GitHub Release for
-an economic or unknown change, pinned to the exact immutable commit. Bare tags,
-merges and green builds are not activation. Provably non-economic default-branch
-changes may auto-publish; DRAFT default pushes only stage initial definition.
-Never repoint release tags.
+is guarded; use `businesses release` for an economic or unknown change: dry-run
+it, then release with that review digest. Bare tags, merges and green builds are
+not activation. Provably non-economic default-branch changes may auto-publish;
+DRAFT default pushes only stage initial definition. Never repoint release tags.
+
+`businesses release` needs no GitHub access. A release published by hand on
+GitHub goes live only when its publisher has connected GitHub to a member
+account that can publish the business; repository access is not enough. One
+published by automation is refused unless a member who can publish ran
+`businesses automated_releases set <business> --allow` or allowed it in the
+dashboard. That lets anyone who can run automation in the repository put a
+release live. Never turn it on to get past a refusal; ask the owner.
 
 Review concrete SHA/version, terms/customer impact, production action and
 recovery within authorization. Verify expected tag/full SHA, successful publish

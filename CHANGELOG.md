@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [6.8.0] - 2026-12-31
+
+- Release an active business with `businesses release`. A release published by hand on GitHub goes live only when its publisher can publish the business, and one published by automation only when the business allows it.
+
 ## [6.7.0] - 2026-12-29
 
 - Compare the code with what is live before changing or releasing it. A release replaces every dashboard edit, so copy a live value into the code to keep it, or replace it on purpose with the owner's approval.
